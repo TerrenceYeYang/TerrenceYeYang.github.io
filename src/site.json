@@ -12,6 +12,42 @@
       "email": "terrence.ye.yang@gmail.com",
       "github": "https://github.com/TerrenceYeYang",
       "homepage": "https://terrenceyeyang.github.io/"
+    },
+    "collaboration": {
+      "currentWork": [
+        {
+          "title": "AI-Z",
+          "description": "Local model benchmarking and diagnosis: measure where a request slows down, from first response to sustained generation.",
+          "projectId": "aiz"
+        },
+        {
+          "title": "PossOnto",
+          "description": "Evidence-grounded retrieval and agents for high-accountability workflows, designed to cite sources and escalate when evidence is missing.",
+          "projectId": "possonto"
+        },
+        {
+          "title": "EVO",
+          "description": "Research on how initialization and training conditions shape what language models learn.",
+          "projectId": "evo"
+        }
+      ],
+      "expertise": "Applied AI research, system architecture, and hands-on delivery. I turn fuzzy requirements into testable problems, design the system, and address the operational issues that stand between a prototype and a release.",
+      "deliveryExample": "I helped drive the AI transformation of a traditional technology company in Guangzhou. I built two agent platforms: one for the company knowledge base and one to support the design of machining processes. To keep delivery moving, I used AIOps to diagnose system restarts and network configuration issues and advance the cloud migration and rollout.",
+      "howICanHelp": [
+        {
+          "title": "Local model performance",
+          "description": "Find what to measure first when inference feels slow, and build a repeatable comparison."
+        },
+        {
+          "title": "Reliable enterprise agents",
+          "description": "Design knowledge-base agents with explicit evidence, access and acceptance rules."
+        },
+        {
+          "title": "AI in manufacturing R&D",
+          "description": "Work with the engineering team to choose a real design or trial decision and assess whether an AI-assisted pilot is worth testing."
+        }
+      ],
+      "howToStart": "Tell me who you represent, which decision or workflow you want to improve, and what non-confidential evidence you can share. No original drawings or customer records are needed for a first conversation. Contact me by email or on GitHub."
     }
   },
   "focusAreas": [
@@ -243,10 +279,11 @@
       "anchor": "#proj-evo",
       "name": "EVO",
       "tagline": "EVO DNA Atlas",
-      "description": "A public evidence repository supporting the EVO DNA Atlas — collecting and organizing genomic evidence for open review.",
+      "description": "A public evidence repository for experiments on language-model initialization, including evolutionary searches over weight initialization transforms and early training behavior.",
       "stack": [
-        "Genomics",
-        "Evidence"
+        "Language Models",
+        "Initialization",
+        "Experimental Evidence"
       ],
       "stars": 0,
       "repoUrl": "https://github.com/TerrenceYeYang/EVO",

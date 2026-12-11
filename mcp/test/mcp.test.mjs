@@ -97,6 +97,29 @@ test('get_profile carries the bio and focus areas', async () => {
   assert.ok(profile.about.length >= 1);
   assert.ok(profile.focusAreas.length >= 1);
   assert.equal(profile.projectCount, PROJECTS.length);
+  const brief = profile.collaboration;
+  assert.deepEqual(brief.currentWork.map(x => x.projectId), ['aiz', 'possonto', 'evo']);
+  assert.ok(brief.currentWork.every(x => PROJECTS.some(p => p.id === x.projectId)));
+  assert.match(brief.deliveryExample, /two agent platforms/);
+  assert.match(brief.deliveryExample, /company knowledge base/);
+  assert.match(brief.deliveryExample, /design of machining processes/);
+  assert.match(brief.howToStart, /non-confidential evidence/);
+  assert.equal(brief.howICanHelp.length, 3);
+});
+
+test('EVO is described as model initialization, not biology', async () => {
+  const evo = await call('get_project', { project: 'evo' });
+  assert.match(evo.description, /language-model initialization/);
+  assert.doesNotMatch(JSON.stringify(evo), /genomic|genomics/i);
+});
+
+test('profile resource and profile tool return the same collaboration brief', async () => {
+  const { body } = await rpc({
+    jsonrpc: '2.0', id: 2, method: 'resources/read',
+    params: { uri: 'homepage://profile' },
+  });
+  const resource = JSON.parse(body.result.contents[0].text);
+  assert.deepEqual(resource.collaboration, (await call('get_profile')).collaboration);
 });
 
 test('resources list and read round-trip', async () => {

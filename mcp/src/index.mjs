@@ -24,7 +24,8 @@ const INSTRUCTIONS = `Terrence Ye Yang's portfolio, served as structured data.
 
 Use list_projects for an overview, get_project for the full record of one
 project (description, stack, repo and live URLs), search to find projects by
-topic or technology, and get_profile for the bio, focus areas and links.
+topic or technology. Use get_profile for current work, expertise, delivery
+experience, ways to collaborate, and contact details.
 Everything served here is public.`;
 
 const JSON_HEADERS = {
@@ -74,6 +75,7 @@ const PROFILE = {
   summary: site.profile.summary,
   about: site.profile.about,
   focusAreas: site.focusAreas,
+  collaboration: site.profile.collaboration,
   links: site.profile.links,
   projectCount: PROJECTS.length,
   latestNews: NEWS,
@@ -136,7 +138,7 @@ const TOOLS = [
   {
     name: 'search',
     description:
-      'Free-text search across project names, taglines, descriptions and stacks. Call this when the user asks whether Terrence has worked on a topic — RAG, benchmarking, Cloudflare, genomics — rather than naming a project.',
+      'Free-text search across project names, taglines, descriptions and stacks. Call this when the user asks whether Terrence has worked on a topic — RAG, benchmarking, Cloudflare, initialization — rather than naming a project.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -166,7 +168,7 @@ const TOOLS = [
   {
     name: 'get_profile',
     description:
-      'Get the bio, focus areas and links. Call this when asked who Terrence is, what he works on, or how to reach him.',
+      'Get the bio, current work, expertise, delivery example, ways to collaborate and contact links. Call this for background, project fit or how to reach Terrence.',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     handler: () => PROFILE,
   },
@@ -186,7 +188,7 @@ const RESOURCES = [
   {
     uri: 'homepage://profile',
     name: 'Profile',
-    description: 'Bio, focus areas and links.',
+    description: 'Bio, focus areas, collaboration brief and contact links.',
     mimeType: 'application/json',
     read: () => PROFILE,
   },

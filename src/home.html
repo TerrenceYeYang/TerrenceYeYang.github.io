@@ -640,10 +640,30 @@
       </div>
     </section>
 
+    <section id="collaboration" style="padding:32px clamp(20px,6vw,72px) 64px; border-top:1px solid rgba(255,255,255,0.08); max-width:760px; color:#c7cdc8; line-height:1.7;">
+      <h2 style="font-family:'Source Serif 4', serif; font-size:32px; margin:0 0 20px;">Working with me</h2>
+      <h3>Current work</h3>
+      <ul>
+        <sc-for list="{{ collaboration.currentWork }}" as="item">
+          <li><strong>{{ item.title }}</strong>: {{ item.description }}</li>
+        </sc-for>
+      </ul>
+      <h3>Expertise</h3>
+      <p>{{ collaboration.expertise }}</p>
+      <h3>Delivery example</h3>
+      <p>{{ collaboration.deliveryExample }}</p>
+      <h3>How I can help</h3>
+      <ul>
+        <sc-for list="{{ collaboration.howICanHelp }}" as="item">
+          <li><strong>{{ item.title }}</strong>: {{ item.description }}</li>
+        </sc-for>
+      </ul>
+    </section>
+
     <section id="contact" style="padding:60px clamp(20px,6vw,72px) 120px; border-top:1px solid rgba(255,255,255,0.08);">
       <div style="font-family:'IBM Plex Mono', monospace; font-size:12px; color:#6c756e; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">04 · Contact</div>
       <h2 style="font-family:'Source Serif 4', serif; font-size:32px; font-weight:600; margin:0 0 20px;">Get in touch</h2>
-      <p style="font-size:16px; color:#c7cdc8; margin:0 0 28px; max-width:560px; line-height:1.7;">Interested in the work, research collaborations, or comparing notes on agentic RAG and applied benchmarking? Reach out by email or on GitHub.</p>
+      <p style="font-size:16px; color:#c7cdc8; margin:0 0 28px; max-width:560px; line-height:1.7;">{{ collaboration.howToStart }}</p>
       <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
         <a href="mailto:terrence.ye.yang@gmail.com" style="font-family:'IBM Plex Mono', monospace; font-size:14px; background:{{ accent }}; color:#0d100e; padding:14px 26px; text-decoration:none; display:inline-block;">terrence.ye.yang@gmail.com</a>
         <a href="https://github.com/TerrenceYeYang" target="_blank" rel="noopener" style="font-family:'IBM Plex Mono', monospace; font-size:14px; border:1px solid rgba(255,255,255,0.22); color:#eef1ec; padding:13px 24px; text-decoration:none; display:inline-block;">github.com/TerrenceYeYang ↗</a>
@@ -793,10 +813,11 @@ class Component extends DCLogic {
         "anchor": "#proj-evo",
         "name": "EVO",
         "tagline": "EVO DNA Atlas",
-        "description": "A public evidence repository supporting the EVO DNA Atlas — collecting and organizing genomic evidence for open review.",
+        "description": "A public evidence repository for experiments on language-model initialization, including evolutionary searches over weight initialization transforms and early training behavior.",
         "stack": [
-          "Genomics",
-          "Evidence"
+          "Language Models",
+          "Initialization",
+          "Experimental Evidence"
         ],
         "stars": 0,
         "repoUrl": "https://github.com/TerrenceYeYang/EVO",
@@ -956,6 +977,42 @@ class Component extends DCLogic {
         ]
       }
     ];
+    const collaboration = {
+      "currentWork": [
+        {
+          "title": "AI-Z",
+          "description": "Local model benchmarking and diagnosis: measure where a request slows down, from first response to sustained generation.",
+          "projectId": "aiz"
+        },
+        {
+          "title": "PossOnto",
+          "description": "Evidence-grounded retrieval and agents for high-accountability workflows, designed to cite sources and escalate when evidence is missing.",
+          "projectId": "possonto"
+        },
+        {
+          "title": "EVO",
+          "description": "Research on how initialization and training conditions shape what language models learn.",
+          "projectId": "evo"
+        }
+      ],
+      "expertise": "Applied AI research, system architecture, and hands-on delivery. I turn fuzzy requirements into testable problems, design the system, and address the operational issues that stand between a prototype and a release.",
+      "deliveryExample": "I helped drive the AI transformation of a traditional technology company in Guangzhou. I built two agent platforms: one for the company knowledge base and one to support the design of machining processes. To keep delivery moving, I used AIOps to diagnose system restarts and network configuration issues and advance the cloud migration and rollout.",
+      "howICanHelp": [
+        {
+          "title": "Local model performance",
+          "description": "Find what to measure first when inference feels slow, and build a repeatable comparison."
+        },
+        {
+          "title": "Reliable enterprise agents",
+          "description": "Design knowledge-base agents with explicit evidence, access and acceptance rules."
+        },
+        {
+          "title": "AI in manufacturing R&D",
+          "description": "Work with the engineering team to choose a real design or trial decision and assess whether an AI-assisted pilot is worth testing."
+        }
+      ],
+      "howToStart": "Tell me who you represent, which decision or workflow you want to improve, and what non-confidential evidence you can share. No original drawings or customer records are needed for a first conversation. Contact me by email or on GitHub."
+    };
     // ── end generated ──
     const mapped = projects.map(p => ({ ...p, showThumb: !p.posts && !p.graphic, showVlaGraphic: p.graphic === "vla", postCount: p.posts ? p.posts.length + " open" : null, liveLabel: p.liveLabel ?? "Live ↗" }));
     const mappedNews = news.map(n => ({ ...n, hasProjectAnchor: Boolean(n.projectAnchor), hasUpstream: Boolean(n.upstreamUrl) }));
@@ -966,6 +1023,7 @@ class Component extends DCLogic {
       projects: mapped,
       heroProjects: mapped,
       focusAreas,
+      collaboration,
       news: mappedNews
     };
   }

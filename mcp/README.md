@@ -15,7 +15,7 @@ Everything served is public; there is no authentication and no user data.
 | tool | `list_projects` | Every project, optionally filtered by `stack` |
 | tool | `get_project` | One project by id or name |
 | tool | `search` | Free text over names, taglines, descriptions, stacks |
-| tool | `get_profile` | Bio, focus areas, links |
+| tool | `get_profile` | Bio, current work, expertise, delivery example, ways to collaborate and contact links |
 | resource | `homepage://profile` | Profile as JSON |
 | resource | `homepage://projects` | All projects as JSON |
 | resource | `homepage://projects/<id>` | One project as JSON |
