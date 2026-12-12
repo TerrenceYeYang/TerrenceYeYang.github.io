@@ -91,6 +91,34 @@ test('search matches on description text, not just names', async () => {
   assert.equal((await call('search', { query: 'zzzz' })).count, 0);
 });
 
+test('search uses topic aliases and matches at word starts', async () => {
+  const rag = await call('search', { query: 'RAG' });
+  const ids = rag.matches.map((p) => p.id);
+  assert.ok(ids.includes('possonto'));
+  assert.ok(ids.includes('chipspot'), 'evidence-grounded sourcing is tagged as RAG');
+  // "rag" must not hit words that merely contain it (storage, average, …).
+  for (const p of rag.matches) assert.ok(p.id === 'possonto' || p.id === 'chipspot', `unexpected ${p.id}`);
+  // Aliases steer search but are not part of the public record.
+  assert.equal(rag.matches[0].keywords, undefined);
+  assert.equal(rag.newsMatches[0]?.upstreamLabel, 'Tencent/WeKnora', 'news metrics are searchable');
+
+  const prefix = await call('search', { query: 'bench' });
+  assert.ok(prefix.matches.some((p) => p.id === 'aiz'));
+
+  const gpu = await call('search', { query: 'gpu' });
+  assert.deepEqual(gpu.matches.map((p) => p.id), ['bwxpixel']);
+});
+
+test('search needs every word, and falls back to partial matches', async () => {
+  const both = await call('search', { query: 'RAG cloudflare' });
+  assert.deepEqual(both.matches.map((p) => p.id), ['chipspot']);
+  assert.equal(both.partial, undefined);
+
+  const some = await call('search', { query: 'cuda zzzz' });
+  assert.equal(some.partial, true);
+  assert.deepEqual(some.matches.map((p) => p.id), ['bwxpixel']);
+});
+
 test('get_profile carries the bio and focus areas', async () => {
   const profile = await call('get_profile');
   assert.equal(profile.name, 'Terrence Ye Yang');
@@ -105,6 +133,20 @@ test('get_profile carries the bio and focus areas', async () => {
   assert.match(brief.deliveryExample, /design of machining processes/);
   assert.match(brief.howToStart, /non-confidential evidence/);
   assert.equal(brief.howICanHelp.length, 3);
+  assert.match(profile.links.mcp, /^https:\/\/homepage-mcp\./);
+  assert.match(profile.links.llms, /\/llms\.txt$/);
+});
+
+test('profile lists news headlines only; homepage://news has the full text', async () => {
+  const profile = await call('get_profile');
+  assert.ok(profile.latestNews.length >= 2);
+  for (const n of profile.latestNews) {
+    assert.ok(n.title && n.date && n.url);
+    assert.equal(n.summary, undefined);
+    assert.equal(n.metrics, undefined);
+  }
+  assert.match(profile.moreNews, /homepage:\/\/news/);
+  assert.ok(JSON.stringify(profile).length < 8000, 'profile stays compact');
 });
 
 test('EVO is described as model initialization, not biology', async () => {

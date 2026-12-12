@@ -55,6 +55,11 @@ const publicProject = (p) => ({
 
 const PROJECTS = site.projects.map(publicProject);
 
+// Search-only aliases ("RAG" for an evidence-grounded retriever, "GPU" for a
+// CUDA kernel). Kept off the public records so answers quote the page, not a
+// list of tags.
+const KEYWORDS = new Map(site.projects.map((p) => [slug(p), p.keywords ?? []]));
+
 function findProject(ref) {
   if (typeof ref !== 'string') return null;
   const needle = ref.trim().toLowerCase();
@@ -68,6 +73,18 @@ function findProject(ref) {
 
 const NEWS = site.news ?? [];
 
+// The profile carries headlines only; the full dispatches (summaries, metrics,
+// links) live in homepage://news, so a "who is Terrence" call stays short.
+const newsHeadline = (n) => ({
+  id: n.id,
+  date: n.date,
+  tag: n.tag,
+  title: n.title,
+  ...(n.project ? { project: n.project } : {}),
+  ...(n.upstreamLabel ? { upstream: n.upstreamLabel } : {}),
+  url: n.links?.[0]?.url ?? null,
+});
+
 const PROFILE = {
   name: site.profile.name,
   title: site.profile.title,
@@ -78,8 +95,53 @@ const PROFILE = {
   collaboration: site.profile.collaboration,
   links: site.profile.links,
   projectCount: PROJECTS.length,
-  latestNews: NEWS,
+  latestNews: NEWS.map(newsHeadline),
+  moreNews: 'Full summaries, metrics and links: resources/read homepage://news, or search.',
 };
+
+// ── search ───────────────────────────────────────────────────────────────────
+// Terms match at word starts, so "bench" finds "benchmarking" but "rag" does
+// not find "storage". A record matching every term ranks above one matching
+// some; a query with no full match falls back to the partial ones.
+
+const normalize = (s) =>
+  String(s ?? '')
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+function scorer(query) {
+  const terms = [...new Set(normalize(query).split(' ').filter(Boolean))];
+  const res = terms.map((t) => new RegExp(`(?:^| )${escapeRe(t)}`));
+  return (fields) => {
+    const hay = ` ${normalize(fields.join(' '))}`;
+    return { hits: res.filter((re) => re.test(hay)).length, of: terms.length };
+  };
+}
+
+function rank(items, fieldsOf, score) {
+  const scored = items
+    .map((item) => ({ item, ...score(fieldsOf(item)) }))
+    .filter((s) => s.hits > 0)
+    .sort((a, b) => b.hits - a.hits);
+  const full = scored.filter((s) => s.hits === s.of);
+  return { items: (full.length ? full : scored).map((s) => s.item), partial: !full.length && scored.length > 0 };
+}
+
+const projectFields = (p) => [p.name, p.tagline, p.description, ...p.stack, ...(KEYWORDS.get(p.id) ?? [])];
+
+const newsFields = (n) => [
+  n.title,
+  n.tag,
+  n.summary,
+  n.project ?? '',
+  n.upstreamLabel ?? '',
+  ...(n.metrics ?? []).map((m) => `${m.label} ${m.value}`),
+];
 
 // ── tools ───────────────────────────────────────────────────────────────────
 // Descriptions say when to call, not just what the tool is — that is what the
@@ -138,7 +200,7 @@ const TOOLS = [
   {
     name: 'search',
     description:
-      'Free-text search across project names, taglines, descriptions and stacks. Call this when the user asks whether Terrence has worked on a topic — RAG, benchmarking, Cloudflare, initialization — rather than naming a project.',
+      'Search projects (names, taglines, descriptions, stacks and topic aliases) and news by keyword. Call this when the user asks whether Terrence has worked on a topic — RAG, GPU, benchmarking, Cloudflare, initialization — rather than naming a project. Every word must match; if none match fully, partial matches are returned with partial: true.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -148,21 +210,18 @@ const TOOLS = [
       additionalProperties: false,
     },
     handler: ({ query }) => {
-      const needle = String(query ?? '').trim().toLowerCase();
-      if (!needle) return { count: 0, query, matches: [], newsMatches: [] };
-      const matches = PROJECTS.filter((p) =>
-        [p.name, p.tagline, p.description, p.stack.join(' ')]
-          .join(' ')
-          .toLowerCase()
-          .includes(needle),
-      );
-      const newsMatches = NEWS.filter((n) =>
-        [n.title, n.tag, n.summary, n.project ?? '', n.upstreamLabel ?? '']
-          .join(' ')
-          .toLowerCase()
-          .includes(needle),
-      );
-      return { count: matches.length, query, matches, newsMatches };
+      if (!normalize(query)) return { count: 0, query, matches: [], newsMatches: [] };
+      const score = scorer(query);
+      const projects = rank(PROJECTS, projectFields, score);
+      const news = rank(NEWS, newsFields, score);
+      return {
+        count: projects.items.length,
+        query,
+        // Partial: no record matched every word, so these matched only some.
+        ...(projects.partial ? { partial: true } : {}),
+        matches: projects.items,
+        newsMatches: news.items,
+      };
     },
   },
   {
@@ -397,6 +456,7 @@ server over HTTP; no authentication, everything served is public.
 
 Tools:     ${TOOLS.map((t) => t.name).join(', ')}
 Resources: ${RESOURCES.length}
+Summary:   ${site.profile.links.llms}
 Source:    https://github.com/TerrenceYeYang/TerrenceYeYang.github.io
 `;
 

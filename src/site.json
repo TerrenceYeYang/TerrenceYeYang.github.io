@@ -11,7 +11,9 @@
     "links": {
       "email": "terrence.ye.yang@gmail.com",
       "github": "https://github.com/TerrenceYeYang",
-      "homepage": "https://terrenceyeyang.github.io/"
+      "homepage": "https://terrenceyeyang.github.io/",
+      "mcp": "https://homepage-mcp.homepage-mcp.workers.dev",
+      "llms": "https://terrenceyeyang.github.io/llms.txt"
     },
     "collaboration": {
       "currentWork": [
@@ -158,6 +160,18 @@
         "Knowledge Graphs",
         "Auditability"
       ],
+      "keywords": [
+        "RAG",
+        "retrieval",
+        "knowledge graph",
+        "ontology",
+        "agents",
+        "compliance",
+        "banking",
+        "escalation",
+        "hallucination",
+        "citations"
+      ],
       "stars": 1,
       "repoUrl": "https://github.com/TerrenceYeYang/PossOnto",
       "liveUrl": null,
@@ -175,6 +189,18 @@
         "Benchmarking",
         "LM Studio",
         "Ollama"
+      ],
+      "keywords": [
+        "LLM",
+        "inference",
+        "latency",
+        "time to first token",
+        "TTFT",
+        "throughput",
+        "tokens per second",
+        "local models",
+        "performance",
+        "telemetry"
       ],
       "stars": 5,
       "repoUrl": "https://github.com/TerrenceYeYang/AI-Z",
@@ -194,6 +220,14 @@
         "Prisma",
         "Postgres"
       ],
+      "keywords": [
+        "AI limitations",
+        "AI capabilities",
+        "community",
+        "web app",
+        "Q&A",
+        "rate limiting"
+      ],
       "stars": 0,
       "repoUrl": "https://github.com/TerrenceYeYang/AICANNOT",
       "liveUrl": "https://thingsaicantdo.vercel.app/",
@@ -210,6 +244,12 @@
       "stack": [
         "Research",
         "Benchmarking"
+      ],
+      "keywords": [
+        "human vs AI",
+        "evaluation",
+        "daily benchmark",
+        "human abilities"
       ],
       "stars": 0,
       "repoUrl": "https://github.com/TerrenceYeYang/Human-Z",
@@ -266,6 +306,12 @@
         "VLA",
         "Multimodal"
       ],
+      "keywords": [
+        "robotics",
+        "embodied AI",
+        "vision-language-action",
+        "policy learning"
+      ],
       "stars": 0,
       "repoUrl": "https://github.com/TerrenceYeYang/VLA",
       "liveUrl": null,
@@ -284,6 +330,13 @@
         "Language Models",
         "Initialization",
         "Experimental Evidence"
+      ],
+      "keywords": [
+        "LLM",
+        "training",
+        "weight initialization",
+        "evolutionary search",
+        "training dynamics"
       ],
       "stars": 0,
       "repoUrl": "https://github.com/TerrenceYeYang/EVO",
@@ -304,6 +357,19 @@
         "Zero-Key Boundary",
         "QVL/AVL Evidence"
       ],
+      "keywords": [
+        "RAG",
+        "retrieval",
+        "evidence-grounded",
+        "grounding",
+        "hallucination",
+        "electronic components",
+        "procurement",
+        "QVL",
+        "AVL",
+        "edge",
+        "LLM"
+      ],
       "stars": 0,
       "repoUrl": "https://github.com/TerrenceYeYang/ChipSpot-Cloud",
       "liveUrl": "https://app.chipspot.workers.dev",
@@ -323,6 +389,14 @@
         "Erasure Recovery",
         "Stable C ABI"
       ],
+      "keywords": [
+        "data transfer",
+        "screen-to-camera",
+        "air-gap",
+        "erasure coding",
+        "FEC",
+        "integrity"
+      ],
       "stars": 0,
       "repoUrl": "https://github.com/TerrenceYeYang/occ-benchmark",
       "liveUrl": "https://github.com/TerrenceYeYang/occ-benchmark/releases/tag/v1.0.0",
@@ -341,6 +415,18 @@
         "CUDA / Blackwell",
         "AVX2 SIMD",
         "C ABI DLL"
+      ],
+      "keywords": [
+        "GPU",
+        "CUDA",
+        "NVIDIA",
+        "SIMD",
+        "AVX2",
+        "performance",
+        "HPC",
+        "image processing",
+        "grayscale",
+        "memory bandwidth"
       ],
       "stars": 0,
       "repoUrl": "https://github.com/TerrenceYeYang/bwxPixel-public",

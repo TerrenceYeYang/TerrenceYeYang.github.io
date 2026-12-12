@@ -14,9 +14,10 @@ Everything served is public; there is no authentication and no user data.
 |---|---|---|
 | tool | `list_projects` | Every project, optionally filtered by `stack` |
 | tool | `get_project` | One project by id or name |
-| tool | `search` | Free text over names, taglines, descriptions, stacks |
-| tool | `get_profile` | Bio, current work, expertise, delivery example, ways to collaborate and contact links |
+| tool | `search` | Keyword search over names, taglines, descriptions, stacks, topic aliases (`keywords` in site.json) and news; every word must match, else partial matches come back with `partial: true` |
+| tool | `get_profile` | Bio, current work, expertise, delivery example, ways to collaborate, contact links, news headlines |
 | resource | `homepage://profile` | Profile as JSON |
+| resource | `homepage://news` | Full news dispatches (summaries, metrics, links) |
 | resource | `homepage://projects` | All projects as JSON |
 | resource | `homepage://projects/<id>` | One project as JSON |
 | prompt | `introduce` | Short intro, optionally aimed at an audience |
@@ -31,7 +32,7 @@ accepted; an `initialize` naming anything else is answered in the newest.
 ## Develop
 
 ```bash
-npm test            # 15 tests, no install needed — node --test against the module
+npm test            # 20 tests, no install needed — node --test against the module
 ```
 
 The tests drive the Worker's `fetch` directly with real `Request` objects, so
@@ -55,9 +56,10 @@ npm run deploy
 ```
 
 The Worker name in `wrangler.jsonc` becomes the hostname:
-`https://homepage-mcp.<account-subdomain>.workers.dev`. This account's
-workers.dev subdomain is `chipspot` (it is one value per account — the same one
-`app.chipspot.workers.dev` uses, so don't rename it).
+`https://homepage-mcp.<account-subdomain>.workers.dev`. It is live at
+<https://homepage-mcp.homepage-mcp.workers.dev> — keep `profile.links.mcp` in
+`src/site.json` in step with it; the page, `llms.txt` and the static copy all
+read that field.
 
 ### Custom domain
 
@@ -76,7 +78,13 @@ certificate on deploy — no manual CNAME.
 Point any MCP client at the URL as a remote HTTP server. For Claude Code:
 
 ```bash
-claude mcp add --transport http homepage https://homepage-mcp.chipspot.workers.dev
+claude mcp add --transport http homepage https://homepage-mcp.homepage-mcp.workers.dev
+```
+
+For Antigravity, add it to `~/.gemini/config/mcp_config.json`:
+
+```json
+{ "mcpServers": { "terrence-homepage": { "url": "https://homepage-mcp.homepage-mcp.workers.dev" } } }
 ```
 
 Then ask it something like *"what has Terrence built with Cloudflare Workers?"*

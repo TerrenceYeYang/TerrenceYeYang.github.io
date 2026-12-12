@@ -5,9 +5,10 @@ Personal homepage, served by GitHub Pages at <https://terrenceyeyang.github.io/>
 ## Layout
 
 ```
-src/site.json      profile + projects — the source of truth for both surfaces
+src/site.json      profile + projects — the source of truth for every surface
 src/home.html      the page — edit this (project data is injected from site.json)
 index.html         built artifact, served by Pages — do not hand-edit
+llms.txt           built artifact — plain-text summary for agents
 mcp/               MCP server (Cloudflare Worker) serving the same site.json
 tools/build.mjs    src/site.json + src/home.html -> index.html
 tools/shot.mjs     live page -> assets/full + assets/thumbs
@@ -15,9 +16,17 @@ assets/full/       full-page captures (reference, not loaded by the page)
 assets/thumbs/     1200px card thumbnails the page actually loads
 ```
 
-The site has two front doors reading one file: a page for people, and an
-[MCP server](mcp/README.md) for agents. Adding a project to `src/site.json`
-updates both.
+The site has front doors for people and for agents, all reading one file: the
+page, an [MCP server](mcp/README.md), and `llms.txt`. Adding a project to
+`src/site.json` updates all of them.
+
+Besides the template slot, the build writes three generated regions from
+`src/site.json`: the `<head>` meta (title, description, Open Graph, JSON-LD) in
+both the bundle shell and the template; a static HTML copy of the whole page in
+the shell's `<body>`, which crawlers, link unfurlers and no-JS readers get
+instead of an empty loader (JS visitors never see it — the loader replaces the
+document); and `llms.txt`. Each region is fenced by `<!-- name:begin -->` /
+`<!-- name:end -->` comments — don't hand-edit inside them.
 
 `index.html` is a single-file bundle: the fonts and the x-dc runtime ride along
 as base64 inside a manifest, and the page itself is one JSON-encoded line in a
@@ -55,7 +64,7 @@ the two stop matching.
    python3 -m http.server 8000   # then open http://127.0.0.1:8000/
    ```
 
-`node tools/build.mjs --check` verifies `index.html` is current without writing
+`node tools/build.mjs --check` verifies `index.html` and `llms.txt` are current without writing
 (useful before committing). `node tools/build.mjs --extract` goes the other way
 — pulling the template out of `index.html` into `src/home.html` — which is what
 you want after re-exporting the bundle from the design tool.

@@ -1,7 +1,8 @@
 {
   // Worker name决定 workers.dev 上的主机名：<name>.<account-subdomain>.workers.dev
-  // 这个账号的 subdomain 是 chipspot，所以默认部署地址是
-  //   https://homepage-mcp.chipspot.workers.dev
+  // 当前部署地址：
+  //   https://homepage-mcp.homepage-mcp.workers.dev
+  // 改动地址时同步 src/site.json 的 profile.links.mcp（页面、llms.txt 都读它）。
   // 绑定自定义域名后（见 mcp/README.md），把 routes 取消注释即可。
   "name": "homepage-mcp",
   "main": "src/index.mjs",

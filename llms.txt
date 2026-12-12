@@ -1,0 +1,49 @@
+# Terrence Ye Yang
+
+> AI Developer & Applied Researcher. Building AI systems that know the edge of their own knowledge. Half academic, half engineering — agentic retrieval for high-accountability domains, benchmarking tools for local model runtimes, and small products that put people and evidence back in the loop.
+
+I split my time between applied AI research and hands-on engineering — roughly half academic, half production. My work centers on retrieval and agent systems that need to be trustworthy in domains where a confident wrong answer is costly: banking, compliance, and technical documentation.
+
+Alongside that, I build tools for measuring and understanding model behavior — local benchmark dashboards, evidence repositories, and small community products — because good research needs good instruments.
+
+Focus areas: Agentic Retrieval (Graph-navigating RAG for regulated, high-accountability domains); Applied Benchmarking (Measuring real inference behavior across local and cloud runtimes); Trustworthy Systems (Systems that surface uncertainty instead of hiding it).
+
+## For agents
+
+- [MCP server](https://homepage-mcp.homepage-mcp.workers.dev): Streamable HTTP, stateless, no authentication, everything public. Tools: list_projects, get_project, search, get_profile. Resources: homepage://profile, homepage://news, homepage://projects, homepage://projects/<id>.
+- [Homepage](https://terrenceyeyang.github.io/): the same content for people (JavaScript-rendered; a static copy is embedded for non-JS readers).
+- [Source](https://github.com/TerrenceYeYang/TerrenceYeYang.github.io): src/site.json is the single source for the page, this file and the MCP server.
+
+## Working with me
+
+- Current — AI-Z: Local model benchmarking and diagnosis: measure where a request slows down, from first response to sustained generation.
+- Current — PossOnto: Evidence-grounded retrieval and agents for high-accountability workflows, designed to cite sources and escalate when evidence is missing.
+- Current — EVO: Research on how initialization and training conditions shape what language models learn.
+- Expertise: Applied AI research, system architecture, and hands-on delivery. I turn fuzzy requirements into testable problems, design the system, and address the operational issues that stand between a prototype and a release.
+- Delivery example: I helped drive the AI transformation of a traditional technology company in Guangzhou. I built two agent platforms: one for the company knowledge base and one to support the design of machining processes. To keep delivery moving, I used AIOps to diagnose system restarts and network configuration issues and advance the cloud migration and rollout.
+- How I can help — Local model performance: Find what to measure first when inference feels slow, and build a repeatable comparison.
+- How I can help — Reliable enterprise agents: Design knowledge-base agents with explicit evidence, access and acceptance rules.
+- How I can help — AI in manufacturing R&D: Work with the engineering team to choose a real design or trial decision and assess whether an AI-assisted pilot is worth testing.
+- How to start: Tell me who you represent, which decision or workflow you want to improve, and what non-confidential evidence you can share. No original drawings or customer records are needed for a first conversation. Contact me by email or on GitHub.
+
+## Projects
+
+- [PossOnto](https://github.com/TerrenceYeYang/PossOnto): Agentic RAG · High-Accountability Domains. An agentic RAG that navigates knowledge graphs instead of retrieving fixed chunks — built to know when the source doesn't support an answer, and to escalate rather than guess. Demonstrated on a fictional bank's dispute-resolution policy. Stack: Agentic RAG, Knowledge Graphs, Auditability.
+- [AI-Z](https://github.com/TerrenceYeYang/AI-Z): Desktop AI Benchmark Dashboard. A desktop dashboard for measuring how local and cloud model runtimes handle repeatable text-generation workloads — time-to-first-token, tokens/sec, and system telemetry across LM Studio and Ollama. Stack: Benchmarking, LM Studio, Ollama.
+- [AICANNOT](https://github.com/TerrenceYeYang/AICANNOT): Things AI Can't Do. A community-driven catalog where anyone can ask what AI still can't do, and anyone can answer — built with server actions and rate-limited anti-abuse from day one. Stack: Next.js, Prisma, Postgres. Live: https://thingsaicantdo.vercel.app/
+- [Human-Z](https://github.com/TerrenceYeYang/Human-Z): Human Only. A companion thread to AI-Z's benchmark work, tracking what remains distinctly human against the growing capability of machine runtimes. Stack: Research, Benchmarking. Live: https://github.com/TerrenceYeYang/Human-Z/discussions
+- [VLA](https://github.com/TerrenceYeYang/VLA): Vision-Language-Action. Early-stage exploration into vision-language-action models — grounding perception and language in embodied action. Stack: VLA, Multimodal.
+- [EVO](https://github.com/TerrenceYeYang/EVO): EVO DNA Atlas. A public evidence repository for experiments on language-model initialization, including evolutionary searches over weight initialization transforms and early training behavior. Stack: Language Models, Initialization, Experimental Evidence. Live: https://terrenceyeyang.github.io/EVO/
+- [ChipSpot Cloud](https://github.com/TerrenceYeYang/ChipSpot-Cloud): B2B Sourcing · Evidence-Bound Answers. The public edge of an AI-native technical sourcing tool for electronic components: a requirement becomes a sourcing list of exact part numbers, each bound to official QVL/AVL evidence — and when the platform identity is missing, it says so instead of guessing. A Cloudflare Worker serves the case browser and holds no keys; evidence, models, and the reasoning path stay on a separately operated local engine. Stack: Cloudflare Workers, Zero-Key Boundary, QVL/AVL Evidence. Live: https://app.chipspot.workers.dev
+- [OCC](https://github.com/TerrenceYeYang/occ-benchmark): Optical Communication Core · Screen-to-Camera. A reusable optical transport core for moving files through screen-to-camera links when cables, app handoffs, and local-network setup add friction. The v1.0 binary preview exposes a stable C ABI with erasure recovery, integrity verification, artifact provenance, and hardware-acceleration hooks; benchmark evidence keeps physical-device, simulator, and protocol-simulation claims separate. Stack: Optical Communication, Erasure Recovery, Stable C ABI. Live: https://github.com/TerrenceYeYang/occ-benchmark/releases/tag/v1.0.0
+- [bwxPixel](https://github.com/TerrenceYeYang/bwxPixel-public): Blackwell CUDA · Split-Weight AVX2. An ultra-low-latency RGBX/RGBA-to-grayscale library and standalone C ABI DLL for NVIDIA Blackwell GPUs and x86-64 CPUs. Pairs 128-bit vectorized __dp4a + dual-pipe PRMT/ALU kernels (with automatic unaligned-ROI fallback) against an honest split-weight AVX2 + non-temporal CPU baseline — reporting hot-L2 (4.90 TB/s), multi-buffer cold GDDR7 (902.2 GB/s, 94% of peak), and PCIe end-to-end numbers separately, verified bit-exact across all 16,777,216 RGB colors. Stack: CUDA / Blackwell, AVX2 SIMD, C ABI DLL. Live: https://github.com/TerrenceYeYang/bwxPixel-public/releases/tag/v0.2.0
+
+## News
+
+- [Merged in Tencent/WeKnora (#5955) — Scope Postgres HNSW Fallback Retries to SET LOCAL Failures](https://github.com/Tencent/WeKnora/pull/5955) (25 Nov 2026, Open Source · Merged PR): Upstreamed a transaction error-propagation fix to Tencent/WeKnora's PostgreSQL/pgvector retriever (VectorRetrieve). Previously, HNSW compatibility retries were triggered by inspecting the final transaction error text — allowing a BEGIN, query, or COMMIT failure that mentioned an HNSW setting name to launch an unrelated fallback query and overwrite the real failure. PR #5955 restricts retry eligibility strictly to the two SET LOCAL failure paths while preserving rollback-before-retry and retrieval SQL semantics, backed by deterministic red/green SQL-mock regression tests.
+- [bwxPixel v0.2.0 — Blackwell __dp4a Kernel, Split-Weight AVX2 Baseline & Memory-Hierarchy Benchmarks](https://github.com/TerrenceYeYang/bwxPixel-public/releases/tag/v0.2.0) (25 Nov 2026, Release · Benchmark): Rebuilt both the CUDA and CPU paths of bwxPixel (plus a multi-arch sm_75–sm_120 C ABI DLL) and measured them on an RTX 5080 + i7-14700KF while keeping L2-resident, cold-DRAM, and PCIe round-trip regimes strictly separate. Replacing a cache-thrashing 16 MB lookup table with a split-weight [77, 51, 29, 99] AVX2 vpmaddubsw kernel and non-temporal streaming stores lifted the CPU baseline up to 27.3× (760.9 GB/s in cache; 64.2 GB/s cold DDR5). On the GPU, 128-bit vectorized __dp4a + dual-pipe PRMT/ALU kernels sustain 902.2 GB/s (94.0% of GDDR7 peak) across a >512 MiB multi-buffer ring and 4.90 TB/s (8.47 µs at 4K) in hot L2 via CUDA Graph — verified bit-exact across all 16,777,216 RGB colors and unaligned ROI pointers.
+
+## Contact
+
+- [Email](mailto:terrence.ye.yang@gmail.com): terrence.ye.yang@gmail.com
+- [GitHub](https://github.com/TerrenceYeYang)
